@@ -14,7 +14,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Install SDK & NDK
-        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;29.0.13846066" "cmake;3.22.1"
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;29.0.13846066" "cmake;3.22.1"
       - name: Build
         run: chmod +x gradlew && ./gradlew :app:assembleRelease --stacktrace
       - uses: actions/upload-artifact@v4
