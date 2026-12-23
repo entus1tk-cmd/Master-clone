@@ -9,6 +9,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Bongkar zip
         run: unzip -o KloningKu-source.zip
+      - name: Matikan VPN
+        run: |
+          F=Bcore/src/main/java/top/niunaijun/blackbox/BlackBoxCore.java
+          sed -i 's/^\([[:space:]]*\)initVpnService();/\1\/\/ VPN dimatikan/' $F
+          grep -n "VPN dimatikan" $F
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
